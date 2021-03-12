@@ -1,0 +1,33 @@
+Welcome to the 387_mid_project wiki!
+This is a project in course 387 using a photoresistor and a flex sensor. 
+In this wiki, I would like to introduce both of my sensors, my original design, the reason for improvement, and the final project. 
+
+1. Explain photoresistor & circuit
+A photoresistor is a resistor whose resistance change with the luminance. 
+The illuminance and the resistance are negatively correlated. We must keep in mind that photoresistors come in different models and we have a lot of different options in the market. So the numbers on this graph are not the same for all photoresistors. 
+In my project, I built a voltage divider with the photoresistor and put R1 closer to the ground. I use R1 equals 10kOhm here. I then plugged the resulted voltage into Analog port 5. 
+After solving the circuit, we can easily get that when the resistance of the photoresistor goes up, the reading on our analog port goes down. Recall that when there is more light, the resistance of the photoresistor goes down. From these two conclusions, we can get that the analog reading from this system will rise when there is more light. 
+
+2. Explain flex sensor & circuit
+A flex sensor is a resistor whose resistance change when being bent. 
+From its datasheet, we know that bending will increase the resistance. 
+In this project, I also built a voltage divider, but this time, I put R1 closer to the 5V. R1 is 10kOhm as well. 
+Using the same method before, we get that when the sensor is more bent, the analog reading will increase. 
+
+3. Explain project design (without calibration)
+In my project, I use the two sensors and the voltage dividers as input. If there is enough luminance and the flex sensor is considered straight, one led will light up. It will not light up in any other situation, the flex sensor has to be straight and the environment has to be considered bright. 
+I use thresholds to determine if the analog read represents the situation we desired. The LED should only act when the flex sensor’s value is smaller than the threshold value, and the photoresistor’s value should be more than its threshold value. This means the flex sensor is less bent, and the light is more bright than in the threshold settings. 
+This system can be very cheap when produced. In my design, the Arduino worth 22 dollars, the two sensors and other devices worth 9.2 dollars altogether. For the wiring and packaging, I think it will be less than one dollar. My intelligence worth 0.01 dollars, or less. And all together this is about 32 dollars. If this system is massively produced, the price can be lower to about 7 dollars. 
+Now, how can we use this system? Well, my answer is this is a perfect pet feeding reminder. It will light up when there is no content in the bowl and only when you are awake. We can put the flex sensor under the bowl, and when there is content, it will pressure the flex sensor to bent; otherwise, the flex sensor will be straight. There is no point to remind you when the flex sensor is straight because there is still some food, and there is no point to wake you up after lights off since human needs sleep. 
+
+4. Why need calibration
+But this system might need some improvement. I finished this part under the guidance of  Dr. Jamieson. We need to ask some questions about this original design. First, are sensors all the same? As mentioned before, at least the photoresistors are not always the same. Second, how much of a difference are we talking about here? I ran an experiment to test this and the result shows that they are different by a lot, (this is the prep. c part of this project). Third, we also need to consider the environmental difference at the client’s end. They might be used to different light settings, and the containers of the pet food might have different weights. 
+
+In prep. c, I wired two sensors of the same type in a similar way, and test the analog read under similar conditions. 
+For the flex sensors, I read the analog value when they are straight, bent by 45 degrees, bent by 90 degrees; for the photoresistors, I read the analog value when their light settings are as dark as possible, room light situation, and exposed to a flashlight. We can see that in all cases, the difference is apparent, especially for the photoresistor.
+
+Thus, we can conclude that calibration is needed. If the client can calibrate the system with the given sensors under their own settings, the system will work independently of the sensor differences or individual environment differences. In my design, the client will be asked to press a button under their working environment before using it with the light on and an empty bowl. A led will change status if the calibration is successfully processed. They can calibrate any time they want just in case they want to change the settings. The extra cost of the product will be less than 0.3 dollars. 
+
+5. Explain project design (with calibration)
+In the submitted design (feedcat. c), we can see that when it is calibrated when the flex sensor is straight and under the normal setting, it will work like our original design. When calibrated with a little extra bent, the system will tolerate a small bent and only active when the bending is larger; when calibrated with a flashlight on, the system will only active when the light is very bright. 
+
